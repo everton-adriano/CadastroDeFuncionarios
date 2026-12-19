@@ -1,5 +1,6 @@
 package dev.everton.CadastroDeFuncionarios.Funcionario.Controller;
 
+import dev.everton.CadastroDeFuncionarios.Funcionario.DTO.FuncionarioDTO;
 import dev.everton.CadastroDeFuncionarios.Funcionario.Model.FuncionarioModel;
 import dev.everton.CadastroDeFuncionarios.Funcionario.Repository.FuncionarioRepository;
 import dev.everton.CadastroDeFuncionarios.Funcionario.Service.FuncionarioService;
@@ -20,7 +21,7 @@ public class FuncionarioController {
     }
 
     @PostMapping("/cadastrar")
-    public FuncionarioModel createFuncionario(@RequestBody FuncionarioModel funcionario) {
+    public FuncionarioDTO createFuncionario(@RequestBody FuncionarioDTO funcionario) {
         return funcionarioService.createFuncionario(funcionario);
     }
 
