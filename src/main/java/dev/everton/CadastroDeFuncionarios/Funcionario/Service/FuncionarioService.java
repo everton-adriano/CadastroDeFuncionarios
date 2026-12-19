@@ -14,15 +14,31 @@ public class FuncionarioService {
     public FuncionarioService(FuncionarioRepository funcionarioRepository) {
         this.funcionarioRepository = funcionarioRepository;
     }
-    
-    public List<FuncionarioModel> getFuncionarios(){
+
+    public List<FuncionarioModel> getFuncionarios() {
         return funcionarioRepository.findAll();
-        
+
     }
-    
-    public FuncionarioModel findFuncionariosById(Long id){
+
+    public FuncionarioModel findFuncionariosById(Long id) {
         Optional<FuncionarioModel> funcionarioModel = funcionarioRepository.findById(id);
         return funcionarioModel.orElse(null);
     }
 
+    public FuncionarioModel createFuncionario(FuncionarioModel funcionario) {
+        return funcionarioRepository.save(funcionario);
+    }
+
+    public void deleteFuncionario(Long id) {
+        funcionarioRepository.deleteById(id);
+    }
+
+    public FuncionarioModel updateFuncionario(Long id, FuncionarioModel funcionario) {
+        if (funcionarioRepository.existsById(id)) {
+            funcionario.setId(id);
+            return funcionarioRepository.save(funcionario);
+        }
+        
+        return null;
+    }
 }
