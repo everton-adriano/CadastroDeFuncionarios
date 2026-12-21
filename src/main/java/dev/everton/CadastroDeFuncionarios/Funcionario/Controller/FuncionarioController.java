@@ -12,7 +12,7 @@ import java.util.List;
 @RequestMapping("funcionarios")
 public class FuncionarioController {
 
-    final private FuncionarioService funcionarioService;
+    private FuncionarioService funcionarioService;
     private final FuncionarioRepository funcionarioRepository;
 
     public FuncionarioController(FuncionarioService funcionarioService, FuncionarioRepository funcionarioRepository) {
@@ -26,17 +26,17 @@ public class FuncionarioController {
     }
 
     @GetMapping("/listar")
-    public List<FuncionarioModel> getFuncionarios() {
+    public List<FuncionarioDTO> getFuncionarios() {
         return funcionarioService.getFuncionarios();
     }
 
     @GetMapping("/listar/{id}")
-    public FuncionarioModel findFuncionarioById(@PathVariable Long id) {
+    public FuncionarioDTO findFuncionarioById(@PathVariable Long id) {
         return funcionarioService.findFuncionariosById(id);
     }
 
     @PutMapping("/atualizar/{id}")
-    public FuncionarioModel updateFuncionario(@PathVariable Long id, @RequestBody FuncionarioModel funcionario) {
+    public FuncionarioDTO updateFuncionario(@PathVariable Long id, @RequestBody FuncionarioDTO funcionario) {
         return funcionarioService.updateFuncionario(id, funcionario);
     }
 
