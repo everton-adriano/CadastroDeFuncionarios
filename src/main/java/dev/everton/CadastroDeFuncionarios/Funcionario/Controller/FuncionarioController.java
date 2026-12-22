@@ -4,8 +4,11 @@ import dev.everton.CadastroDeFuncionarios.Funcionario.DTO.FuncionarioDTO;
 import dev.everton.CadastroDeFuncionarios.Funcionario.Model.FuncionarioModel;
 import dev.everton.CadastroDeFuncionarios.Funcionario.Repository.FuncionarioRepository;
 import dev.everton.CadastroDeFuncionarios.Funcionario.Service.FuncionarioService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.lang.annotation.Repeatable;
 import java.util.List;
 
 @RestController
@@ -21,28 +24,54 @@ public class FuncionarioController {
     }
 
     @PostMapping("/cadastrar")
-    public FuncionarioDTO createFuncionario(@RequestBody FuncionarioDTO funcionario) {
-        return funcionarioService.createFuncionario(funcionario);
+    public ResponseEntity<String> createFuncionario(@RequestBody FuncionarioDTO funcionario) {
+        FuncionarioDTO funcionarioNovo = funcionarioService.createFuncionario(funcionario);
+        return ResponseEntity.status(HttpStatus.CREATED).body("Funcionário criado com sucesso" + funcionarioNovo.getNome() + " ID " + funcionarioNovo.getId());
     }
 
     @GetMapping("/listar")
-    public List<FuncionarioDTO> getFuncionarios() {
-        return funcionarioService.getFuncionarios();
+    public ResponseEntity<List<FuncionarioDTO>> getFuncionarios() {
+        List<FuncionarioDTO> funcionariosRetornados = funcionarioService.getFuncionarios();
+
+        return ResponseEntity.ok(funcionariosRetornados);
     }
 
     @GetMapping("/listar/{id}")
-    public FuncionarioDTO findFuncionarioById(@PathVariable Long id) {
-        return funcionarioService.findFuncionariosById(id);
+    public ResponseEntity<?> findFuncionarioById(@PathVariable Long id) {
+
+        FuncionarioDTO funcionarioRetornado = funcionarioService.findFuncionariosById(id);
+
+        if (funcionarioRetornado != null) {
+            return ResponseEntity.ok(funcionarioRetornado);
+        } else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Funcionário não encontrado");
+        }
     }
 
     @PutMapping("/atualizar/{id}")
-    public FuncionarioDTO updateFuncionario(@PathVariable Long id, @RequestBody FuncionarioDTO funcionario) {
-        return funcionarioService.updateFuncionario(id, funcionario);
+    public ResponseEntity<?> updateFuncionario(@PathVariable Long id, @RequestBody FuncionarioDTO funcionario) {
+        
+        FuncionarioDTO funcionarioAtualizado = funcionarioService.updateFuncionario(id, funcionario);
+        
+        if (funcionarioAtualizado != null) {
+            
+            return ResponseEntity.ok(funcionarioAtualizado);
+        } else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Funcionário inexistente");
+        }
+
+
     }
 
     @DeleteMapping("/deletar/{id}")
-    public void deleteFuncionario(@PathVariable Long id) {
-        funcionarioService.deleteFuncionario(id);
+    public ResponseEntity<String> deleteFuncionario(@PathVariable Long id) {
+        if (funcionarioService.findFuncionariosById(id) != null) {
+            funcionarioService.deleteFuncionario(id);
+            return ResponseEntity.ok("Funcionário deletado com sucesso");
+        } else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Funcionário não encontrado");
+        }
+
     }
 
 
