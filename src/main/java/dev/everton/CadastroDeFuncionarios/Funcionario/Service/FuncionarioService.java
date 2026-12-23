@@ -5,7 +5,6 @@ import dev.everton.CadastroDeFuncionarios.Funcionario.Mapper.FuncionarioMapper;
 import dev.everton.CadastroDeFuncionarios.Funcionario.Model.FuncionarioModel;
 import dev.everton.CadastroDeFuncionarios.Funcionario.Repository.FuncionarioRepository;
 import org.springframework.stereotype.Service;
-import tools.jackson.core.TokenStreamFactory;
 
 import java.util.List;
 import java.util.Optional;
@@ -14,16 +13,13 @@ import java.util.stream.Collectors;
 @Service
 
 public class FuncionarioService {
-    private final TokenStreamFactory tokenStreamFactory;
-    private FuncionarioRepository funcionarioRepository;
+   
+    private final FuncionarioRepository funcionarioRepository;
+    private final FuncionarioMapper funcionarioMapper;
 
-
-    private FuncionarioMapper funcionarioMapper;
-
-    public FuncionarioService(FuncionarioRepository funcionarioRepository, FuncionarioMapper funcionarioMapper, TokenStreamFactory tokenStreamFactory) {
+    public FuncionarioService(FuncionarioRepository funcionarioRepository, FuncionarioMapper funcionarioMapper) {
         this.funcionarioRepository = funcionarioRepository;
         this.funcionarioMapper = funcionarioMapper;
-        this.tokenStreamFactory = tokenStreamFactory;
     }
 
     public List<FuncionarioDTO> getFuncionarios() {

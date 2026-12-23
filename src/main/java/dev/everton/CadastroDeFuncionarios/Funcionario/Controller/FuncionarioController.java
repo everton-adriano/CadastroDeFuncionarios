@@ -15,7 +15,7 @@ import java.util.List;
 @RequestMapping("funcionarios")
 public class FuncionarioController {
 
-    private FuncionarioService funcionarioService;
+    private final FuncionarioService funcionarioService;
     private final FuncionarioRepository funcionarioRepository;
 
     public FuncionarioController(FuncionarioService funcionarioService, FuncionarioRepository funcionarioRepository) {
